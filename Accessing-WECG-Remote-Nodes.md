@@ -1,5 +1,3 @@
-# Access to WECG Remote Nodes
-
 This document describes how to access and operate WECG owned and managed remote nodes (stations). These stations all have a VNC server. You'll be using a browser to access and control the VNC server on the remote node. Access to thes remote nodes is controlled by using client certificates issued by the WECG administrator. The administrator can a certificate if need be, which will disallow the user from accessing the remote nodes.
 
 # Installation
