@@ -198,51 +198,51 @@ You'll be prompted to select a certificate:
 
 1. Open the email message containing the certificate and tap on the attached `p12` file:
 
-	![ipad cert01](images/ipad_cert01.png)
+	![ipad cert01](images/ipad_cert01.PNG)
 
 	If more than one device is listed, select __iPad__. This will download the certificate:
 	
-	![ipad cert02](images/ipad_cert02.png)
+	![ipad cert02](images/ipad_cert02.PNG)
 	
 	Tap __Close__.
 
 1. Open __Settings__ and tap __Profile Downloaded__:
 
-	![ipad cert03](images/ipad_cert03.png)
+	![ipad cert03](images/ipad_cert03.PNG)
 	
 1. This will open the __Install Profile__ window:
 
-	![ipad cert04](images/ipad_cert04.png)
+	![ipad cert04](images/ipad_cert04.PNG)
 
 	Tap __Install__.
 	
 1. Enter your iPad's passcode when prompted:
 
-	![ipad cert05](images/ipad_cert05.png)
+	![ipad cert05](images/ipad_cert05.PNG)
 
 1. You'll see a warning message about the profile not being signed. This is expected. 
 
-	![ipad cert06](images/ipad_cert06.png)
+	![ipad cert06](images/ipad_cert06.PNG)
 	
 	Tap __Install__.
 	
 1. Enter the password for the `p12`:
 
-	![ipad cert07](images/ipad_cert07.png)
+	![ipad cert07](images/ipad_cert07.PNG)
 
 	Tap __Next__.
 	
 	You should see this __Profile Installed__ window:
 	
-	![ipad cert08](images/ipad_cert08.png)
+	![ipad cert08](images/ipad_cert08.PNG)
 
 1. Back in __Settings__, you should see your certificate under __General > VPN & Device Management__:
 
-	![ipad cert09](images/ipad_cert09.png)
+	![ipad cert09](images/ipad_cert09.PNG)
 
 1. Open the __Safari__ app and go to [http://vnc.wecg.org](https://vnc.wecg.org). you;ll be prompted:
 
-	![ipad browser01](images/ipad_browser01.png)
+	![ipad browser01](images/ipad_browser01.PNG)
 
 	Tap __Continue__ and you should see the WECG Remote Nodes menu. Note that if you have more than one certificate installed on your iPad, you'll have to select the certificate from a list.
 
