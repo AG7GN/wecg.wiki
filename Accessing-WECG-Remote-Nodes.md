@@ -64,7 +64,7 @@ This document describes how to access and operate WECG owned and managed remote 
 ### Testing the Certificate on a Windows PC
 
 1. Open an Edge, Firefox or Chrome browser and enter 
-[http://vnc.wecg.org](https://vnc.wecg.org) in the URL field. Press __ENTER__.
+[https://vnc.wecg.org](https://vnc.wecg.org) in the URL field. Press __ENTER__.
 You'll be prompted to select a certificate:
 
 	![Windows Cert Browser2](images/win_browser2.jpg)
