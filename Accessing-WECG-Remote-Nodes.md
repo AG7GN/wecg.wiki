@@ -1,4 +1,4 @@
-Version 20220304
+Version 20221210
 
 This document describes how to access and operate WECG owned and managed remote nodes (stations). These stations all have a VNC server. You'll be using a browser on your local PC or tablet to access and control the VNC server on the remote node. Access to these remote nodes is controlled by using a client certificate issued by the WECG administrator. The administrator can revoke a certificate if needed, which will disallow a user from accessing the remote nodes.
 
@@ -6,12 +6,12 @@ This document describes how to access and operate WECG owned and managed remote 
 
 ## Prerequisites
 
-- A PC (Windows/Mac/Linux) or iPad. This is the client device. Other tablets may also work but have not been tested.
+- A computer (Windows/Mac/Linux) or iPad. This is the client device. Other tablets may also work but have not been tested.
 - The client device must have at least one of the following browsers installed: Firefox, Chrome, Edge, Safari.
 
 ## Client Certificate
 
-1. Send an email message to __w7ecg.wecg@gmail.com__ and request a client certificate for VNC access. Include your call sign in the request.
+1. Send an email message to __w7ecg.wecg [at] gmail [dot] com__ and request a client certificate for VNC access. Include your call sign in the request.
 
 1. Within a few days, you'll receive an email with a certificate bundle (`p12`) file. You can install this certificate bundle on any or all of your personal devices that you would use to access the remote nodes.
 
@@ -71,9 +71,9 @@ You'll be prompted to select a certificate:
 	
 	Select the certificate and click __OK__.
 	
-1. You should see the remote node menu:
+1. You should see the remote node menu in your browser:
 
-	![Windows Cert Browser3](images/win_browser3.jpg)
+	![Windows Cert Browser3](images/novnc_webpage.png)
 	
 	Click on the desired Remote Node
 	
@@ -149,9 +149,9 @@ You'll be prompted to select a certificate:
 	
 	Select the certificate and click __Continue__.
 	
-1. You should see the remote node menu:
+1. You should see the remote node menu in your browser:
 
-	![Mac Browser02](images/mac_browser02.png)
+	![Mac Browser02](images/novnc_webpage.png)
 	
 	Click on the desired Remote Node.
 	
@@ -188,7 +188,11 @@ You'll be prompted to select a certificate:
 
 1. Open a new tab and enter [http://vnc.wecg.org](https://vnc.wecg.org) in the URL field. Press __ENTER__.
 1. You'll be prompted to use the certificate. Select it and click __OK__.
-1. You should see the remote node menu. Click on the desired Remote Node.
+1. You should see the remote node menu. 
+
+	![Linux browser](images/novnc_webpage.png)
+	
+	Click on the desired Remote Node.
 1. You'll be prompted for the VNC password, which will be provided to you via email or text message:
 
 	![Windows Cert Browser4](images/win_browser4.jpg)
@@ -253,9 +257,11 @@ You'll be prompted to select a certificate:
 
 # Operation
 
+## The NoVNC Interface
+
 1. Open a browser and and enter 
 [http://vnc.wecg.org](https://vnc.wecg.org) in the URL field. Press __ENTER__.
-You'll be prompted to select a certificate. Select it and click __OK__ or __Continue__ or whatever your browser prompts you to do.
+You'll be prompted to select a certificate (at least on the first attempt to connect to this web page). Select it and click __OK__ or __Continue__ or whatever your browser prompts you to do.
 
 1. You'll be prompted for the *VNC password*, which will be in the email message from the WECG administrator:
 
@@ -285,3 +291,221 @@ You'll be prompted to select a certificate. Select it and click __OK__ or __Cont
 
 	![Operation05](images/operation05.png)
 	
+## Fldigi, Flrig, Flmsg on sarwin1
+
+One of the NoVNC hosts is __sarwin1__. This host is a Windows PC connected to an Icom IC-7100 radio. This equipment is located in the SAR building. This host is typically used by the digital NCS for the WECG Sunday digital nets.
+
+### Starting Fldigi, Flrig, Flmsg on sarwin1
+
+NOTE: You may find that the previous user left these applications running.
+
+There is a shortcut on the desktop called __Fldigi + Flrig + Flmsg__. Double-clicking it starts all 3 applications. Flrig controls the Icom IC-7100 radio connected to this remote Windows PC. It allows you to change frequency and other parameters of this radio.
+
+![Operation06](images/operation06.png)
+
+### Stopping Fldigi, Flrig, Flmsg
+
+While the shortcut above starts all 3 applications, there's no shortcut to stop all 3 applications. When you've finished, close the apps as follows (the order does not matter). 
+
+- Close __Flmsg__ by clicking __File > Exit__ or clicking the __X__ in the upper right corner of the application.
+- Close __Fldigi__ by clicking __File > Exit__ or clicking the __X__ in the upper right corner of the application. This will also close __Flrig__.
+
+### Changing frequency
+
+There's usually no reason to change frequency from WECG's designated digital frequency of 145.020 MHz. However, you can change frequency in either Fldigi or Flrig. Changing it in either location will update the other application as well as change the radio.
+
+The important thing to remember is that the frequency is displayed in __KHz__, not __MHz__! So `145.020 MHz` is displayed as `145020.000`. 
+
+The most straightforward way to change the frequency (in either Fldigi or Flrig) is to click on the most significant digit in the currently displayed frequency (the `1` in `145020.000` for example), then type the frequency *in KHz* (so you'd type __1 4 5 0 2 0__), then press __Enter__. There are other frequency changing techniques as well. See the [Flrig documentation](http://www.w1hkj.com/flrig-help/#sOpControls) for more information.
+
+Unless you are familiar with the IC-7100 and Flrig, I recommend leaving the other Flrig settings as-is.
+
+### Fldigi Operation
+
+There are several macros just above the waterfall in Fldigi. These are set up to make operating the weekly nets easier for the the digital NCS and are also useful during drills and events.
+
+The group of macros in green are specific to FSQ.
+
+#### FSQ Macros
+
+The [FSQ documenation](http://www.w1hkj.com/FldigiHelp/fsq_page.html) has instructions on how FSQ works and what various parts of the Fldigi FSQ screen are for.
+
+__IMPORTANT:__ In FSQ, when you type a message in the blue pane or use a macro button to print text in the blue pane, that your cursor be located at the end of the text *before* your press __Enter__ to transmit the message. FSQ will only transmit up to the cursor location.
+
+- FSQ
+
+This macro puts FLDigi in FSQ mode. Once in FSQ mode, make sure that the __FSQ-ON__ and __ACTIVE__ buttons below the white pane are lit. click the __MON__ button to open the FSQ Monitor window. The monitor window allows you to see all received traffic as well as any "noise". This is handy for seeing traffic from weak stations that might not appear in the yellow pane. See the [FSQ documenation](http://www.w1hkj.com/FldigiHelp/fsq_page.html) for more information.
+
+- Pre-Net 
+
+Prints the following text in the blue pane:
+
+	allcall wecg net will start @ 1800.  check in via winlink to w7ecg@winlink.org before 1800.  stand by, i'll call for fsq check-ins shortly.
+
+Use this macro 5 to 10 minutes before the start of the net. Note that you have to press __Enter__ after clicking the __Pre-Net__ macro button in order to transmit this message.
+
+- Net Start 1
+
+Press this macro button at the start of the FSQ net.
+
+This macro uses text from the __Op__ field in Fldigi:
+
+![operation07](images/operation07.png)
+
+If I type `steve, ag7gn` in the __Op__ field, then press the __Net Start 1__ macro button, this text appears in the blue pane:
+
+	allcall welcome to the wecg fsq net.  this is steve, ag7gn.  i'll call for announcements around 1815. break
+	
+The macro pulls the `steve, ag7gn` text from the __Op__ field and inserts it into the macro text after `... this is`. If you leave the __Op__ field blank, it'll print:
+
+	allcall welcome to the wecg fsq net.  this is .  i'll call for announcements around 1815. break
+
+After pressing this macro button, make sure your cursor is located at the end of the message then press __Enter__ to transmit the message. 
+
+- Net Start 2
+
+Press this macro button just after sending the text from the __Net Start 1__ macro. This macro will print:
+
+	allcall now accepting wecg check-ins until 1820.  send: w7ecg#your-first-name, your-location.
+	
+After pressing this macro button, make sure your cursor is located at the end of the message then press __Enter__ to transmit the message.
+
+During quiet periods in the FSQ net, use this macro to remind operators that the net is open and accepting check-ins.
+
+- Anncmnts
+
+Press this macro button about half way through the net to ask for announcements from other operators. This macro will print:
+
+	allcall stations with announcements for wecg net please come now.
+
+After pressing this macro button, make sure your cursor is located at the end of the message then press __Enter__ to transmit the message.
+
+- Ack Rcpt
+
+This macro is rarely used during the weekly needs, but might more commonly be used during events or drills. You can use it to explicitly acknowledge a particular station. To use this macro, type the call sign of the intended recipient at the beginning of the line in the blue area, then click the __Ack Rcpt__ macro. You'll see something like this (where the call sign you entered at the beginning of the line is ag7gn, for example):
+
+	ag7gn wecg acknowledges receipt of your message at 18:06
+	
+The macro will automatically insert the current time. After pressing this macro button, make sure your cursor is located at the end of the message then press __Enter__ to transmit the message.
+
+- Net End
+
+Use this macro to close the FSQ net. Like the __Net Start 1__ macrio, this macro will use the value you entered in the __Op__ field to close the net. So, if you entered `steve, ag7gn` in the __Op__ field, this macro will print:
+
+	allcall wecg fsq net now closed at 18:19.  thanks for checking in.  stay tuned for wecg flmsg net on this frequency. steve, ag7gn clear.
+	
+This macro will automatically insert the current time. After pressing this macro button, make sure your cursor is located at the end of the message then press __Enter__ to transmit the message.
+
+- Clear Freq
+
+This macro alerts other hams that this frequency is in use. Running this macro will send:
+
+	allcall please keep this frequency clear for wecg net.
+	
+After pressing this macro button, make sure your cursor is located at the end of the message then press __Enter__ to transmit the message.	
+
+### Flmsg Operation
+
+When both applications are running, Flmsg communicates with Fldigi to coordinate the mode and Fldigi will pass the decoded traffic to Flmsg for display. For convenience, open the __Received Messages__ window so you can see a list of the forms that Fldigi has successfully decoded and presented to Flmsg. To open this window, in Flmsg click __Utilities > Received Msgs__.
+
+WECG has standardized on using the __MFSK128__ mode to pass Flmsg forms.
+
+#### FLmsg/MFSK128 Macros
+
+The macros in red are for handling MFSK128 traffic and are used during the Flmsg net.
+
+- MFSK128
+
+This macro puts FLDigi in MFSK128 mode. Note that like FSQ, you can type messages in the blue pane, but unlike FSQ, simply hitting __Enter__ will not transmit the message. That is what the remaining macro buttons are for.
+
+- Ack Rcpt &#9654;&#124;
+
+This macro will retrieve the value in the __Call__ field in Fldigi and insert it into the text. You would use this upon successfully receiving an Flmsg form (success means the received form appears in the Flmsg Received Messages window). So say that I as digital NCS successfully receive an Flmsg form from `AG7GN`. I would enter `AG7GN` in the __Call__ field, then press the __Ack Rcpt &#9654;|__ macro. Pressing the macro will immediately transmit the following text:
+
+	AG7GN de W7ECG: WECG acknowledges receipt of your flmsg traffic at 12:50.
+
+	W7ECG monitoring
+	
+The macro automatically inserts the current time. Unlike FSQ, you do not press __Enter__ after pressing this macro button. The text is transmitted as soon as you press the macro button.
+
+- FAILED1 &#9654;&#124;
+
+If an Flmsg form was sent but Fldigi could not decode it (and so it was not received in the Flmsg Received Messages window), enter the sender's call sign in the Fldigi __Call__ field, then click this macro. For example, if I enter `AG7GN` in the __Call__ field and press the macro button, this message will be transmitted (macro automatically inserts the time):
+
+	AG7GN de W7ECG
+
+	!!!!!!!! MESSAGE NOT RECEIVED at 18:32
+	!!!!!!!! Please Resend
+
+	W7ECG monitoring
+
+This should prompt the sender to try again.
+
+- FAILED2 &#9654;&#124;
+
+If the sender attempts a second time to send an Flmsg form but again Fldigi could not decode it (and so it was not received in the Flmsg Received Messages window), enter the sender's call sign in the Fldigi __Call__ field, then click this macro. For example, if I enter `AG7GN` in the __Call__ field and press the macro button, this message will be transmitted (macro automatically inserts the time):
+
+	AG7GN de W7ECG
+
+	!!!!!!!! 2nd TRY - MESSAGE NOT RECEIVED at 18:34
+
+	PLEASE CONTACT NCS VIA VOICE FOR INSTRUCTIONS
+
+	W7ECG monitoring
+
+This should prompt the sender contact the voice NCS for instructions.
+
+- Standby &#9654;&#124;
+
+Use this macro to make the intended recipient aware that you (as NCS) are about send them Flmsg traffic. As with the other red macros, enter the intended recipient's call sign in the __Call__ field before you run this macro.
+
+Example:
+
+	AG7GN de W7ECG: Stand by for flmsg traffic.
+
+- TX de me &#9654;&#124;
+
+This macro will simply transmit whatever you have typed into the blue pane. Enter your text in the blue pane. It is usually not used during the weekly net. The first line should be __*intended recipient's call*:__.  Add some empty lines (press __Enter__) before and after your text so the recipient has an easier time picking your message out from any noise in the their receive (yellow) pane.
+
+Example:
+
+	AG7GN:
+
+	Hello from Steve
+
+This is what will be transmitted:
+
+	AG7GN:
+
+	Hello from Steve
+
+	de W7ECG k
+
+- Clear Freq &#9654;&#124;
+
+This macro alerts other hams that this frequency is in use. Running this macro will send:
+
+	ALLCALL de W7ECG: Please keep this frequency clear for net traffic.
+	
+# FAQ
+
+Q: If I'm voice NCS for the Sunday Flmsg net, how do I know if the digital NCS has received the Flmsg form a participant?
+
+A: There are multiple ways to do this. 
+
+1. If you have reasonable reception at home and can simultaneously monitor ChurchU and 145.020 and can see the MFSK128 ACKs from W7ECG on your home digital setup, you'll know that the digital NCS has acknowledged the traffic.
+
+1. You can connect to __sarwin1__ as described above and monitor the activity of the digital NCS. More than one user can connect to a remote host at one time. Just be careful not to try to control the remote host while the digital NCS is operating.
+
+1. You arrange with the digital NCS ahead of time for the digital NCS to announce on ChurchU that the ICS213 has been received.
+
+In any case, you should coordinate with the digital NCS prior to the net so you're both on the same page as far as acknowledging digital traffic.
+
+Q: I connected to __sarwin1__ and Fldigi, Flrig and Flmsg were already running. Do I have to close them and start again?
+
+A: Occasionally the previous user will forget to close the apps. If these apps are running when you connect and all appears to be working, there's no need to close and re-open the apps.
+
+
+
+
+
