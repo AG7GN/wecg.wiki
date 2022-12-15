@@ -1,4 +1,4 @@
-Version 20221210
+Version 20221215
 
 This document describes how to access and operate WECG owned and managed remote nodes (stations). These stations all have a VNC server. You'll be using a browser on your local PC or tablet to access and control the VNC server on the remote node. Access to these remote nodes is controlled by using a client certificate issued by the WECG administrator. The administrator can revoke a certificate if needed, which will disallow a user from accessing the remote nodes.
 
@@ -269,6 +269,8 @@ You'll be prompted to select a certificate (at least on the first attempt to con
 	
 	Enter the password and click __Send Credentials__.
 	
+	You may also be prompted to log into Windows. Use the *VNC password*.
+	
 1. You should now see the remote desktop. Resize your browser or make it full screen as desired. Note the tab on the left side of the browser. This tab allows you to control your VNC session. 
 	
 	![Operation01](images/operation01.png)
@@ -486,7 +488,116 @@ This is what will be transmitted:
 This macro alerts other hams that this frequency is in use. Running this macro will send:
 
 	ALLCALL de W7ECG: Please keep this frequency clear for net traffic.
+
+# Net Operation
+
+As network control operator, you have wide latitude with regards to how you run the WECG digital nets. The overview described here is one way to do it that leverages the Fldigi macros described earlier.
+
+## FSQ Net
+
+1. Connect to the `sarwin1` computer as described above and start `Fldigi + Flrig + Flmsg`. This will open Flmsg, but Flmsg isn't used for the FSQ net. Ignore the Flmsg window for now - don't close it.
+
+1. Make sure the frequency is set to __145020.000 KHz__. Remember to always enter the frequency in KHz in either Fldigi or Flrig. 
+
+1. Click the __FSQ__ macro button.
+
+1. Click the __MON__ button under the FSQ Heard List (Fldigi white pane). This will open the FSQ Monitor window. 
 	
+	Also make sure that:
+ 
+	- The __FSQ-ON__ and __ACTIVE__ buttons are On (have yellow "lights").
+	- The waterfall is centered on 1500 Hz.
+
+1. Open the `notepad` app (enter `notepad` in the Windows search field to locate it) and position the `notepad` window as desired. In `notepad`, add 2 lines like this:
+
+		allcall welcome
+		allcall welcome
+
+1. Enter your `name, callsign` in the __Op__ field at the top of Fldigi so that the FSQ macros can use it.  Enter in lower case (the convention for FSQ) like this:
+
+		steve, ag7gn
+
+1. __~17:50-17:55__ Announce the Net
+
+	Click the __Pre-Net__ macro button, make sure your cursor is at the end of the text in the blue pane, then press __Enter__.
+	
+1. __18:00__ Start the Net
+
+	Click the __Net Start1__ macro button. Note that your `name, callsign` has been inserted into the macro text in the blue pane. Make sure your cursor is at the end of the text in the blue pane, then press __Enter__.
+	
+1. __18:00+__ Start the Net
+
+	Immediately after the __Net Start1__ macro text is transmitted, click the __Net Start2__ macro button. Make sure your cursor is at the end of the text in the blue pane, then press __Enter__.
+	
+1. Monitor received traffic as participants check in. 
+
+	- As they check in, add their names or call signs at the end of the first `allcall welcome` line. Once you have 3 or 4 check-ins, the line will look something like this:
+
+			allcall welcome ag7gn,ae7uq,kf7vol
+	
+		or
+	
+			allcall welcome steve,jim,andy
+	
+	- Wait for a lull in the traffic, then copy that line from `notepad` and paste it into Fldigi's blue pane, make sure your cursor is at the end of the text in the blue pane, then press __Enter__.
+	
+	- Repeat this process on the second `allcall welcome` line as more check-ins arrive. Add additional `allcall welcome` lines as needed.
+
+1. __18:05+__ Reminder to check in
+
+	During a lull in the traffic, click the __Net Start2__ macro button, make sure your cursor is at the end of the text in the blue pane, then press __Enter__.
+	
+1. __~18:15__ Ask for announcements
+
+	Click the __Anncmnts__ macro button, make sure your cursor is at the end of the text in the blue pane, then press __Enter__. If there isn't much traffic, you may choose to ask for announcements sooner rather than later.
+	
+1. __~18:19__ End the Net
+
+	Click the __Net End__ macro button, make sure your cursor is at the end of the text in the blue pane, then press __Enter__. If it's a slow night, you may choose to close the net before 18:20.
+
+1. Update the check-in spreadsheet
+
+1. Close `notepad`
+
+
+## Flmsg Net
+
+Coordinate with the voice net control operator before the net starts (via repeater, phone call, email, etc) as to how you both know when a digital message has been acknowledged.  See the FAQ below for more information about this.
+
+1. Click the __MFSK128__ macro button.
+
+1. In Flmsg, update the Date and Time in the ICS213 W7ECG-ClosingComments.213 form that is automatically loaded when Flmsg starts. 
+
+	- Do this by clicking the __...__ buttons near those fields. Also change the __App'd__ field to your name and callsign.
+	- Save the modified form in Flmsg: __File > Save__
+
+1. In Flmsg, open the __Received Msgs__ window.
+
+	- Click __Utilities > Received Msgs__.
+	- Position the window as desired. A list of the messages that Fldigi successfully decoded and passed to Flmsg will appear in this window.
+	
+1. Wait for the voice network control operator to start the net and ask for digital traffic.
+
+1. Monitor and acknowledge received traffic
+
+	- Monitor the yellow pane in Fldigi for incoming traffic. 
+
+	- Once the message has been received, the name of the file containing the sender's message will appear in the Flmsg __Received Msgs__ window. When it appears in the window, enter the sender's callsign in ALL CAPS the __Call__ field in Fldigi, then click the __Ack Rcpt &#9654;&#124;__ macro button. The acknowledgment is transmitted immediately. No need to hit __Enter__.
+	
+	- If the message appears to complete in the Fldigi yellow pane but did not appear in the Flmsg __Received Msgs__ window, enter the sender's callsign in ALL CAPS the __Call__ field in Fldigi, then click the __FAILED1 &#9654;&#124;__ macro button. A message requesting the sender to try again is transmitted immediately. No need to hit __Enter__.
+	
+	- If the second attempt succeeds, click the __Ack Rcpt &#9654;&#124;__ macro button.
+	
+	- If the second attempt fails, click the __FAILED2 &#9654;&#124;__ macro button, notify the voice NCO if necessary (on the repeater) and then await instructions from the voice NCO.
+	
+1. If you want to send a custom message, simply type your message in Fldigi's blue pane, then click the __TX de me &#9654;&#124;__ macro button. In the text of your message, be sure to address your message to a particular call sign or __ALLCALL__ if it's intended for everyone.
+
+1. Wait for the voice NCO to close the Net
+
+1. Update the check-in spreadsheet
+
+1. Close Flmsg, and Fldigi (closing Fldigi will automatically close Flrig).
+
 # FAQ
 
 Q: If I'm voice NCS for the Sunday Flmsg net, how do I know if the digital NCS has received the Flmsg form a participant?
