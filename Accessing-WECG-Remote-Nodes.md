@@ -604,6 +604,10 @@ Coordinate with the voice net control operator before the net starts (via repeat
 
 In the [WECG VNC web page](https://vnc.wecg.org), after you've clicked the link to go to your desired destination, your browser might return a __400 Bad Request No required SSL certificate was sent__ error message. This means that your browser can't find the certificate you installed in the __Installing the Certificate...__ steps above. This might happen after an OS or browser software update (although it is rare). The fix is to simply reinstall your client certificate using the steps described above.
 
+## Mouse pointer is invisible or just a 'dot'
+
+The mouse pointer in __sarwin1__ might be a 'dot' that's hard to see when you first log in. This is a quirk of the NoVNC software in Windows. Move your mouse down until the dot gets to the Windows task bar.  The pointer should return to normal and work normally after that.
+
 ## Flrig produces "Transceiver not opening" error
 
 You might see this error upon launching the Fldigi+Flrig+Flmsg desktop shortcut. This error sometimes happens after a Windows OS update. To fix:
