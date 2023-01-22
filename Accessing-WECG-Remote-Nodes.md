@@ -1,4 +1,4 @@
-Version 20221215
+Version 20230115
 
 This document describes how to access and operate WECG owned and managed remote nodes (stations). These stations all have a VNC server. You'll be using a browser on your local PC or tablet to access and control the VNC server on the remote node. Access to these remote nodes is controlled by using a client certificate issued by the WECG administrator. The administrator can revoke a certificate if needed, which will disallow a user from accessing the remote nodes.
 
@@ -597,6 +597,38 @@ Coordinate with the voice net control operator before the net starts (via repeat
 1. Update the check-in spreadsheet
 
 1. Close Flmsg, and Fldigi (closing Fldigi will automatically close Flrig).
+
+# Troubleshooting
+
+## 400 Bad Request No required SSL certificate was sent
+
+In the [WECG VNC web page](https://vnc.wecg.org), after you've clicked the link to go to your desired destination, your browser might return a __400 Bad Request No required SSL certificate was sent__ error message. This means that your browser can't find the certificate you installed in the __Installing the Certificate...__ steps above. This might happen after an OS or browser software update (although it is rare). The fix is to simply reinstall your client certificate using the steps described above.
+
+## Flrig produces "Transceiver not opening" error
+
+You might see this error upon launching the Fldigi+Flrig+Flmsg desktop shortcut. This error sometimes happens after a Windows OS update. To fix:
+
+1. Click __OK__ to close the error window, but leave Flrig and the other FL apps open.
+1. Open the Windows Device Manager (type *Device Manager* in the search field in Windows task bar).
+1. Locate __Ports (COM & LPT)__ in the list and click it. You should see at least 3 COM ports as shown in this example:
+
+![flrig_error1](images/flrig_error.png)
+
+1. If you do not see the __Silicon Labs...__ COM ports, then the power has been shut off to the IC-7100 and someone will have to go on site and fix.
+1. If you do see the __Silicon Labs...__ devices, note/write down the COM port of *first* one in the list (usually COM3).
+1. Close the Windows Device Manager.
+1. In Flrig, click __Config > Setup > Transceiver__.
+1. Click the __Update__ button.
+1. Select __COM3__ (or whatever port you noted from the earlier step) from the list.
+1. Click the __Init__ button in Flrig. The __Configuration > Xcvr__ window should look like this:
+
+![flrig_config1](images/flrig_config.png)
+
+1. Close the Flrig __Configuration__ window (click __X__ in upper right), then click __File > Exit__ in Flrig, and close Fldigi and Flmsg.
+1. Double-click the Fldigi+Flrig+Flmsg desktop shortcut and verify all works as expected.
+
+ 
+
 
 # FAQ
 
