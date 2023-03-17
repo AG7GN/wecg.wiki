@@ -1,4 +1,4 @@
-Version 20230115
+Version 20230317
 
 This document describes how to access and operate WECG owned and managed remote nodes (stations). These stations all have a VNC server. You'll be using a browser on your local PC or tablet to access and control the VNC server on the remote node. Access to these remote nodes is controlled by using a client certificate issued by the WECG administrator. The administrator can revoke a certificate if needed, which will disallow a user from accessing the remote nodes.
 
@@ -295,13 +295,13 @@ You'll be prompted to select a certificate (at least on the first attempt to con
 	
 ## Fldigi, Flrig, Flmsg on sarwin1
 
-One of the NoVNC hosts is __sarwin1__. This host is a Windows PC connected to an Icom IC-7100 radio. This equipment is located in the SAR building. This host is typically used by the digital NCS for the WECG Sunday digital nets.
+One of the NoVNC hosts is __sarwin1__. This host is a Windows PC connected to an Icom IC-706MKIIG radio. This equipment is located in the SAR building. This host is typically used by the digital NCS for the WECG Sunday digital nets.
 
 ### Starting Fldigi, Flrig, Flmsg on sarwin1
 
 NOTE: You may find that the previous user left these applications running.
 
-There is a shortcut on the desktop called __Fldigi + Flrig + Flmsg__. Double-clicking it starts all 3 applications. Flrig controls the Icom IC-7100 radio connected to this remote Windows PC. It allows you to change frequency and other parameters of this radio.
+There is a shortcut on the desktop called __Fldigi + Flrig + Flmsg__. Double-clicking it starts all 3 applications. Flrig controls the Icom IC-706MKIIG radio connected to this remote Windows PC. It allows you to change frequency and a very small number of other parameters on this radio.
 
 ![Operation06](images/operation06.png)
 
@@ -320,7 +320,14 @@ The important thing to remember is that the frequency is displayed in __KHz__, n
 
 The most straightforward way to change the frequency (in either Fldigi or Flrig) is to click on the most significant digit in the currently displayed frequency (the `1` in `145020.000` for example), then type the frequency *in KHz* (so you'd type __1 4 5 0 2 0__), then press __Enter__. There are other frequency changing techniques as well. See the [Flrig documentation](http://www.w1hkj.com/flrig-help/#sOpControls) for more information.
 
-Unless you are familiar with the IC-7100 and Flrig, I recommend leaving the other Flrig settings as-is.
+This radio has 2 VFOs, __VFO A__ and __VFO B__. By default, __VFO A__ is active. To toggle between A and B, you can use the __VfoA__ or __VfoB__ or __A/B__ buttons in Flrig You'll notice that the frequency listed in __VFO B__ is not VHF (it's probably 51850.000 KHz), so you'll have to change it to a VHF frequency and change the modulation. To do this:
+
+- Click __VfoB__
+- Type the desired frequency *in KHz* (for example, *147560*) and press return 
+- You'll notice the dropdown fields under the meter are now __FIXED__ and __USB__. In the dropdown that shows __USB__, select __FM__. The other dropdown should now show __NORMAL__.
+- You are now ready to use __VFO B__.
+
+Unless you are familiar with the IC-706MKIIG and Flrig, I recommend leaving the other Flrig settings as-is.
 
 ### Fldigi Operation
 
@@ -606,7 +613,7 @@ In the [WECG VNC web page](https://vnc.wecg.org), after you've clicked the link 
 
 ## Mouse pointer is invisible or just a 'dot'
 
-The mouse pointer in __sarwin1__ might be a 'dot' that's hard to see when you first log in. This is a quirk of the NoVNC software in Windows. Move your mouse down until the dot gets to the Windows task bar.  The pointer should return to normal and work normally after that.
+The mouse pointer in __sarwin1__ might be a 'dot' that's hard to see when you first log in. This is a quirk of the NoVNC software in Windows. Move your mouse down until the dot is over the Windows task bar.  The pointer should return to normal and work normally after that.
 
 ## Flrig produces "Transceiver not opening" error
 
@@ -618,18 +625,19 @@ You might see this error upon launching the Fldigi+Flrig+Flmsg desktop shortcut.
 
 ![flrig_error1](images/flrig_error.png)
 
-1. If you do not see the __Silicon Labs...__ COM ports, then the power has been shut off to the IC-7100 and someone will have to go on site and fix.
-1. If you do see the __Silicon Labs...__ devices, note/write down the COM port of *first* one in the list (usually COM3).
+1. If you do not see the __USB Serial Port...__ COM port, then the power has been shut off to the IC-706MKIIG or the CI-V USB cable has been unplugged and someone will have to go on site and fix.
+1. If you do see the __USB Serial Port...__ device, note/write down its COM port (usually COM6).
+1. You should also see a serial port called __Silicon Labs CP210x...__ (usually on COM5). That port is used for PTT on the IC-706MKIIG. *Don't get these ports mixed up!* The __Silicon Labs CP210x...__ port can only be used for PTT and the __USB Serial Port...__ port can only be used for rig control.
 1. Close the Windows Device Manager.
 1. In Flrig, click __Config > Setup > Transceiver__.
 1. Click the __Update__ button.
-1. Select __COM3__ (or whatever port you noted from the earlier step) from the list.
+1. Select __COM6__ (or whatever port you noted from the earlier step for the __USB Serial Port...__ device) from the list.
 1. Click the __Init__ button in Flrig. The __Configuration > Xcvr__ window should look like this:
 
 ![flrig_config1](images/flrig_config.png)
 
 1. Close the Flrig __Configuration__ window (click __X__ in upper right), then click __File > Exit__ in Flrig, and close Fldigi and Flmsg.
-1. Double-click the Fldigi+Flrig+Flmsg desktop shortcut and verify all works as expected.
+1. Double-click the __Fldigi + Flrig + Flmsg__ desktop shortcut and verify all works as expected.
 
  
 
