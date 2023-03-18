@@ -1,4 +1,4 @@
-Version 20230317
+Version 20230318
 
 This document describes how to access and operate WECG owned and managed remote nodes (stations). These stations all have a VNC server. You'll be using a browser on your local PC or tablet to access and control the VNC server on the remote node. Access to these remote nodes is controlled by using a client certificate issued by the WECG administrator. The administrator can revoke a certificate if needed, which will disallow a user from accessing the remote nodes.
 
@@ -313,6 +313,8 @@ While the shortcut above starts all 3 applications, there's no shortcut to stop 
 - Close __Fldigi__ by clicking __File > Exit__ or clicking the __X__ in the upper right corner of the application. This will also close __Flrig__.
 
 ### Changing frequency
+
+&#x1F6D1; __*IMPORTANT!*__ Although the IC-706MKIIG supports HF, there is __NO HF antenna connected__ to it! NEVER set a frequency outside the VHF band on this radio either directly or via Flrig or Fldigi. If you transmit outside the VHF band, it could damage the radio.
 
 There's usually no reason to change frequency from WECG's designated digital frequency of 145.020 MHz. However, you can change frequency in either Fldigi or Flrig. Changing it in either location will update the other application as well as change the radio.
 
